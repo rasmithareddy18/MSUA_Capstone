@@ -2,28 +2,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mu:#5d6676;--ac:#c8372d;--ok:#1f8a5b;--bd:#e3e1da;--hero:#12263f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#ff6b5e;--ok:#4cc38a;--bd:#2a303c;--hero:#0a1424;color-scheme:dark}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mu:#5d6676;--ac:#c8372d;--ok:#1f8a5b;--bd:#e3e1da;--hero:#12263f;--blue:#1d4ed8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#ff6b5e;--ok:#4cc38a;--bd:#2a303c;--hero:#0a1424;--blue:#60a5fa;color-scheme:dark}}
+html{scroll-padding-top:calc(54px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,'Times New Roman',serif}
-h1,h2,h3,.k,nav,.lab{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.k,nav,.lab,.tab-btn,.pill{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 header{background:var(--hero);color:#fff;padding:64px 20px 56px}
 .w{max-width:960px;margin:0 auto;padding:0 20px}header .w{padding:0}
 header p.e{letter-spacing:.14em;text-transform:uppercase;font:600 12px system-ui;color:#ff9b91;margin:0 0 12px}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 16px;max-width:780px}header p{max-width:700px;color:#cdd6e4;font-size:18px;margin:0}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:5;overflow-x:auto;white-space:nowrap}
-nav a{display:inline-block;padding:12px 14px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--ac)}
-section{padding:48px 0 8px}h2{font-size:28px;margin:0 0 8px}.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
-p.lead{color:var(--mu);max-width:720px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:10;overflow-x:auto;white-space:nowrap}
+nav .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav .nav-links{display:flex;align-items:center}
+nav a{display:inline-block;padding:12px 12px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--ac)}
+.tab-switch{display:flex;gap:6px;padding:6px 0;flex-shrink:0}
+.tab-btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--ac)}
+.tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+section{padding:48px 0 8px}h2{font-size:28px;margin:0 0 8px}h3{font-size:18px;margin:22px 0 8px}.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+p.lead{color:var(--mu);max-width:740px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
 .kc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}.k{font-size:34px;font-weight:700;color:var(--ac);line-height:1.1}.kc small{display:block;color:var(--mu);font:13px/1.4 system-ui;margin-top:6px}
-.ch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:16px 0}.ch .p{width:100%;height:420px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}@media(max-width:760px){.three{grid-template-columns:1fr}}
+.kc h3{margin:6px 0 6px;font-size:16px;color:var(--tx)}
+.kc p.def{margin:0;font:14px/1.55 system-ui;color:var(--mu)}
+.ch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:16px 0}.ch .p{width:100%;height:420px}.ch .pmap{width:100%;height:500px}
 .cap{font:13px/1.5 system-ui;color:var(--mu);margin:2px 8px 6px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.cmp{grid-template-columns:1fr}}
 .bar{height:26px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px;display:flex}.bar i{display:block;height:100%}
 .step{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.step div{border-left:3px solid var(--ac);padding:4px 12px;font:14px/1.45 system-ui;color:var(--mu)}.step b{color:var(--tx);display:block}
-table{border-collapse:collapse;width:100%;font:14px system-ui}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+table{border-collapse:collapse;width:100%;font:14px/1.5 system-ui;margin:14px 0;background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+td,th{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:rgba(128,128,128,.08);font-weight:700;color:var(--tx)}
 .box{border:1px dashed var(--bd);border-radius:10px;padding:14px 18px;font:14px/1.55 system-ui;color:var(--mu);margin:16px 0}
+.cta-link{display:inline-block;margin-top:8px;font:600 14px system-ui;color:var(--ac);cursor:pointer;text-decoration:underline;background:none;border:none;padding:0}
 footer{padding:40px 20px;color:var(--mu);font:13px system-ui;text-align:center}
 .leg{display:flex;gap:18px;flex-wrap:wrap;font:13px system-ui;color:#cdd6e4;margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.leg b{color:#fff}.leg .mu{opacity:.7}
 header{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-start;padding:90px 20px 40px;overflow:hidden;background:linear-gradient(#0a1424,#14284a)}
@@ -32,6 +44,9 @@ header{position:relative;min-height:100vh;min-height:100svh;display:flex;align-i
 header .hc{padding:0 20px}
 .sim canvas{width:100%;display:block}.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 8px;font:14px system-ui;align-items:center}.ctl button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}.ctl button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.ctl .r{margin-left:auto;color:var(--mu)}
 ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.formula{background:rgba(128,128,128,.08);border-left:3px solid var(--ac);padding:10px 14px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:0 8px 8px 0;margin:12px 0;overflow-x:auto}
+.hidden{display:none}
+.app-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 20px;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-top:28px}
 </style></head><body>
 <header><canvas id="anim" aria-label="Background animation: riders queue at a bus stop; some board the bus, others give up waiting"></canvas><div class="hv"></div>
 <div class="w hc"><p class="e">Urban Analytics Capstone Report · Georgia Tech</p>
@@ -39,7 +54,30 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <p>An Agent-Based Modeling (ABM) approach to analyzing wait-time friction and stop spacing optimization for equitable urban mobility.</p>
 <p style="margin-top:14px;font:600 16px system-ui">Rasmitha Reddy Mundla</p><div class="leg"><span><i style="background:#4cc38a"></i>Boarded <b id="nb">0</b></span><span><i style="background:#ff6b5e"></i>Gave up waiting <b id="na">0</b></span><span class="mu">Illustrative: riders leave when the wait exceeds their tolerance</span></div></div>
 <div class="sd">scroll down to continue ↓</div></header>
-<nav><div class="w"><a href="#overview">Overview</a><a href="#wait">Wait times</a><a href="#space">Stop spacing</a><a href="#equity">Equity</a><a href="#abm">Simulation</a><a href="#replay">Replay</a><a href="#fix">Intervention</a><a href="#method">Method</a><a href="#concl">Conclusions</a><a href="#next">Next steps</a></div></nav>
+
+<nav>
+  <div class="w nav-inner">
+    <div class="nav-links" id="main-nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#map">Corridor Map</a>
+      <a href="#wait">Wait times</a>
+      <a href="#space">Stop spacing</a>
+      <a href="#equity">Equity</a>
+      <a href="#abm">Simulation</a>
+      <a href="#replay">Replay</a>
+      <a href="#fix">Intervention</a>
+      <a href="#method">Method</a>
+      <a href="#concl">Conclusions</a>
+    </div>
+    <div class="tab-switch">
+      <button class="tab-btn active" id="tab-report" onclick="switchTab('report')">Main Report</button>
+      <button class="tab-btn" id="tab-appendix" onclick="switchTab('appendix')">Technical Appendix</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN REPORT VIEW ===================== -->
+<div id="view-report">
 <div class="w">
 <section><div class="kp">
 <div class="kc"><div class="k">10.7 min</div><small>Peak wait penalty, Buford Hwy @ N Druid Hills Rd (scheduled ≈14.7 min vs. actual ≈25.4)</small></div>
@@ -48,10 +86,36 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <div class="kc"><div class="k">22% → 47%</div><small>Simulated retention after consolidating stops and cutting wait variance</small></div></div></section>
 
 <section id="overview"><div class="lab">Overview &amp; study area</div><h2>A corridor with high friction</h2>
-<p class="lead" style="max-width:760px">Route 39 serves as a critical circulatory corridor connecting mixed-income neighborhoods to downtown transit hubs. Historically, this corridor has experienced significant bus bunching and extended wait times, creating high friction for transit-dependent riders.</p>
+<p class="lead" style="max-width:760px">Route 39 serves as a critical circulatory corridor along Buford Highway connecting mixed-income neighborhoods in DeKalb and Fulton counties to major transit hubs. Historically, this corridor has experienced significant bus bunching and extended wait times, creating high friction for transit-dependent riders.</p>
 <p class="lead" style="max-width:760px">This capstone applies an Agent-Based Model (ABM) framework to simulate individual passenger behaviors, boarding dynamics, and route progression under varying stop-spacing scenarios. By overlaying demographic equity metrics, it tests a redesigned stop configuration that minimizes wait-time friction while keeping access for vulnerable populations.</p>
+
 <div class="two"><div class="kc"><div class="lab">Aim</div><p style="margin:6px 0 0">To show quantitatively how physical stop redundancy and operational unreliability compound to push riders off Route 39, and to test whether targeted stop consolidation can reverse it.</p></div>
-<div class="kc"><div class="lab">Objectives</div><ul class="t" style="margin:6px 0 0;font-size:15px"><li>Rebuild real headways and wait penalties from GTFS plus delay telemetry.</li><li>Flag stops under 250 m apart.</li><li>Attach zero-car household share to every stop.</li><li>Simulate rider abandonment, then re-run with consolidation.</li></ul></div></div></section>
+<div class="kc"><div class="lab">Objectives</div><ul class="t" style="margin:6px 0 0;font-size:15px"><li>Rebuild real headways and wait penalties from GTFS plus delay telemetry.</li><li>Flag stops under 250 m apart.</li><li>Attach zero-car household share to every stop.</li><li>Simulate rider abandonment, then re-run with consolidation.</li></ul></div></div>
+
+<div class="lab" style="margin-top:28px">Key Concepts</div>
+<div class="three">
+  <div class="kc">
+    <div class="lab">Concept 01</div>
+    <h3>Wait-Time Friction</h3>
+    <p class="def">The compounding gap between scheduled and actual passenger wait times caused by irregular bus arrivals (headway variance and bus bunching). Rather than measuring average frequency alone, wait-time friction captures the unreliability penalty that erodes rider trust and triggers trip abandonment.</p>
+  </div>
+  <div class="kc">
+    <div class="lab">Concept 02</div>
+    <h3>Stop Spacing Optimization</h3>
+    <p class="def">The operational trade-off between passenger walk access and bus commercial speed. Consolidating closely spaced stops (under 250 m apart) eliminates redundant deceleration, boarding, and re-entry cycles that accumulate dwell time and destabilize headways downstream.</p>
+  </div>
+  <div class="kc">
+    <div class="lab">Concept 03</div>
+    <h3>Equitable Mobility</h3>
+    <p class="def">Evaluating transit reliability through the lens of rider dependency—specifically zero-car household share. An equitable intervention improves corridor speed and predictability while safeguarding short walk access and stop amenities for transit-reliant communities.</p>
+  </div>
+</div>
+</section>
+
+<section id="map"><div class="lab">Spatial Context · Route &amp; Bottleneck Map</div><h2>Where Route 39 breaks down</h2>
+<p class="lead">The interactive street map below traces the 41 modeled stops along Buford Highway and Sidney Marcus Blvd (north-east to south-west). Hover over any stop to inspect its wait penalty, spacing, zero-car share, and simulated rider loss. Key bottlenecks (<b>Clairmont Ter</b>, <b>N Druid Hills Rd</b>, and <b>Lenox Rd</b>) and the five consolidation candidates (&lt; 250 m) are highlighted directly on the corridor.</p>
+<div class="ch"><div id="cmap" class="pmap"></div><div class="cap">Interactive OpenStreetMap overlay. Circle size and color indicate wait penalty (minutes); hollow black rings mark stops &lt; 250 m from the next stop; labels pinpoint the three primary abandonment bottlenecks. Zoom or pan to inspect individual intersections.</div></div></section>
+
 <section id="wait"><div class="lab">01 · Operational wait-time profiling</div><h2>Schedules say 15 minutes. Riders wait 25.</h2>
 <p class="lead">Static GTFS was merged with archived delay telemetry (38,034 records after outlier filtering) to rebuild empirical headways. Following TCQSM logic, expected wait is half the mean headway, inflated by headway variance: <code>actual = scheduled × (1 + Var/Mean²)</code>. The gap is the <b>wait penalty</b>.</p>
 <div class="ch"><div id="c1" class="p"></div><div class="cap">Stops along the corridor, north-east to south-west. Colour and size show the wait penalty in minutes. Hover for details.</div></div></section>
@@ -72,6 +136,7 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <p class="lead">Each column is a stop with its 20 simulated riders. Press Play and the model runs its five steps: riders collect the wait penalty of each stop they pass and turn red when they exceed their tolerance. Switch to the consolidated network to compare.</p>
 <div class="ch sim"><div class="ctl"><button id="b0" class="on">Baseline (41 stops)</button><button id="b1">Consolidated (36 stops)</button><button id="bp">▶ Play</button><button id="br">↺ Reset</button><span class="r" id="st">Step 0 of 5</span></div><canvas id="sim" height="260"></canvas>
 <div class="cap"><span style="color:#4b84c4">■</span> still riding · <span style="color:#4cc38a">■</span> completed trip · <span style="color:#e5483c">■</span> abandoned. Grey columns are stops removed by consolidation. <b id="sc"></b></div></div></section>
+
 <section id="fix"><div class="lab">05 · Intervention scenario</div><h2>Consolidate stops, steady the headways</h2>
 <p class="lead">Removing the five stops under 250 m (41 → 36) and assuming a 50% cut in wait penalty roughly doubles simulated retention.</p>
 <div class="cmp">
@@ -79,13 +144,17 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <div class="kc"><b style="font-family:system-ui">Consolidated · 36 stops · 720 agents</b><div class="bar"><i style="width:47.2%;background:var(--ok)"></i><i style="width:52.8%;background:var(--ac)"></i></div><small>47.2% retained (340) · 52.8% lost (380)</small></div></div>
 <div class="box"><b>Read with care:</b> the 50% penalty reduction is an assumed effect of consolidation, not a measured one. The result shows how sensitive retention is to reliability; validating the size of the real-world effect is the natural next step.</div></section>
 
-<section id="method"><div class="lab">Methodology</div><h2>Pipeline</h2><p class="lead">Interactive visualizations above show the spatial distribution of each transit variable and the agent fallout scenarios.</p>
+<section id="method"><div class="lab">Methodology</div><h2>Pipeline Summary</h2><p class="lead">The analytical workflow combines static transit schedules, empirical delay telemetry, Census demographics, and a directed-graph Agent-Based Model.</p>
 <div class="step"><div><b>1 · Ingest</b>GTFS (Dec 2025) + Route 39 delay archive</div><div><b>2 · Headways</b>De-duplicate, rebuild empirical headways, TCQSM wait penalty</div><div><b>3 · Spacing</b>Metres between consecutive stops</div><div><b>4 · Equity</b>Census API + TIGER tracts, spatial join</div><div><b>5 · Simulate</b>NetworkX graph, elasticity-based agents</div></div>
-<div class="box"><b>Assumptions &amp; limits.</b> One representative weekday trip defines stop order (41 stops with enough data). 20 agents per stop over 5 steps. Stops outside a matched tract default to 0% zero-car, so some zeros are missing data.</div></section></div><div class="w"><section id="concl"><div class="lab">Conclusions</div><h2>What the model shows</h2><ul class="t">
+<div class="box"><b>Full Documentation &amp; Reproducibility:</b> For a complete breakdown of data selection rationale, mathematical equations, ABM mechanics, and replication steps, open the dedicated Technical Appendix.<br>
+<button class="cta-link" onclick="switchTab('appendix')">Open Technical Appendix &amp; Data Dictionary →</button></div></section>
+
+<section id="concl"><div class="lab">Conclusions</div><h2>What the model shows</h2><ul class="t">
 <li><b>Unreliability is the larger cost.</b> Riders at the worst stops wait about 25 minutes against a 15-minute schedule, a 10.7-minute penalty at N Druid Hills Rd and about 10.3 at Lenox Rd.</li>
 <li><b>Failure concentrates.</b> In the baseline, 78% of simulated riders abandon, with the heaviest losses at Clairmont Terrace, Lenox Rd and N Druid Hills Rd.</li>
 <li><b>Redundancy is a small, fixable share of the network.</b> Only 5 of 41 stops sit under 250 m from their neighbour.</li>
 <li><b>Retention is highly sensitive to reliability.</b> Consolidating those stops and assuming a 50% lower wait penalty lifts retention from 22.0% to 47.2%. The size of that effect is an assumption to test, not a finding.</li></ul></section>
+
 <section id="next"><div class="lab">Suggestions</div><h2>What can be done</h2><ul class="t">
 <li><b>Consolidate the five redundant stops</b> (Oak Shadow Dr, Clairmont Terrace, 3700, 3072, Sidney Marcus @ Adina Dr), pairing each removal with a nearby upgraded stop.</li>
 <li><b>Protect captive riders.</b> Four of the five sit in tracts with roughly 18–21% zero-car households, so keep walking distances short and add shelters, lighting and accessible paths at the retained stops.</li>
@@ -93,8 +162,134 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <li><b>Validate before building.</b> Measure the real effect of consolidation on dwell time and headway variance, then run a sensitivity analysis on the 50% factor.</li>
 <li><b>Scale up.</b> Fix the tract-matching gaps, add both directions and peak versus off-peak, and apply the pipeline to other MARTA routes.</li></ul></section>
 </div>
+</div>
+
+<!-- ===================== TECHNICAL APPENDIX TAB ===================== -->
+<div id="view-appendix" class="hidden">
+<div class="w">
+  <div class="app-banner">
+    <div>
+      <div class="lab">Technical Appendix</div>
+      <h2 style="margin:4px 0 0">Data Sources, Analytical Methods &amp; ABM Architecture</h2>
+    </div>
+    <button class="tab-btn" onclick="switchTab('report')">← Back to Main Report</button>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="lab">Appendix A · Data Sources &amp; Selection Rationale</div>
+    <h2>What data was used and why</h2>
+    <p class="lead">To move beyond theoretical transit scheduling and evaluate how service unreliability interacts with neighborhood vulnerability, three complementary datasets were integrated. Each was chosen to isolate a distinct dimension of corridor friction.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Dataset</th>
+          <th style="width:26%">Key Fields Extracted</th>
+          <th style="width:26%">Why Chosen</th>
+          <th style="width:26%">Cleaning &amp; Filtering</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>MARTA Static GTFS</b><br><small style="color:var(--mu)">Dec 2025 feed</small></td>
+          <td><code>stop_id</code>, <code>stop_name</code>, <code>stop_lat</code>, <code>stop_lon</code>, <code>shape_dist_traveled</code>, <code>arrival_time</code></td>
+          <td>Provides the official baseline schedule, exact stop coordinates, and cumulative route geometry needed to measure inter-stop spacing accurately along the road network rather than straight-line Euclidean distance.</td>
+          <td>Filtered to Route 39; selected one representative weekday trip to establish an ordered 41-stop corridor spine with complete telemetry coverage.</td>
+        </tr>
+        <tr>
+          <td><b>Route 39 Delay Telemetry Archive</b><br><small style="color:var(--mu)">38,034 filtered records</small></td>
+          <td>Timestamped bus arrivals, observed headways, stop-level delay logs</td>
+          <td>Static schedules assume perfect adherence and hide bus bunching. Empirical telemetry is required to measure actual headway variance—the true driver of passenger wait-time uncertainty.</td>
+          <td>Removed duplicate pings and extreme telemetry outliers (e.g., stalled GPS feeds or overnight layovers) before computing stop-level mean and variance of headways.</td>
+        </tr>
+        <tr>
+          <td><b>U.S. Census ACS 2022 (5-Year) &amp; TIGER/Line Tracts</b><br><small style="color:var(--mu)">Table B08201 (Fulton &amp; DeKalb)</small></td>
+          <td>Zero-vehicle households / total occupied households per Census tract</td>
+          <td>Zero-car household share is an established transit-equity proxy for captive ridership. Using 5-year ACS estimates minimizes margins of error at the tract level compared to 1-year estimates.</td>
+          <td>Spatially joined stop point geometries to TIGER tract polygons. Stops falling outside matched tract boundaries default to 0% zero-car (noted in limitations).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="lab">Appendix B · Analytical Methods &amp; Formulas</div>
+    <h2>How the metrics were calculated and why</h2>
+
+    <h3>1. Empirical Wait-Time Penalty (TCQSM Formulation)</h3>
+    <p>When passengers arrive randomly at a high-frequency bus stop, expected wait time under perfectly uniform headways is simply half the scheduled headway. However, when buses bunch—some arriving 3 minutes apart, others 28 minutes apart—more passengers statistically arrive during the long gaps. Following the <i>Transit Capacity and Quality of Service Manual (TCQSM)</i>, actual expected wait time inflates proportionally to the squared coefficient of variation of headways:</p>
+    <div class="formula">Expected Actual Wait = Scheduled Wait × (1 + Var(Headway) / Mean(Headway)²)<br>Wait Penalty = Expected Actual Wait − Scheduled Wait</div>
+    <p><b>Why this method:</b> Comparing raw average delay masks bunching because early and late buses cancel each other out in a simple mean. The TCQSM variance-inflation formula isolates the real-world reliability cost felt by riders—revealing that a scheduled ~14.7-minute wait at N Druid Hills Rd stretches to ~25.4 minutes in practice (a 10.7-minute penalty).</p>
+
+    <h3>2. Stop Spacing Redundancy (&lt; 250 m Threshold)</h3>
+    <p>Inter-stop distance was calculated by taking the difference in <code>shape_dist_traveled</code> between consecutive stops along the representative Route 39 alignment. Stops located less than <b>250 meters (~820 feet)</b> from the next stop were flagged as redundant consolidation candidates.</p>
+    <p><b>Why this threshold:</b> North American urban bus spacing guidelines typically recommend 300–400 m (1,000–1,300 ft) for local arterial corridors to balance walk access with operating speed. Setting a conservative 250 m cutoff targets only the most severely clustered stops (5 of 41 stops: Oak Shadow Dr Ne, Clairmont Ter, 3700, 3072, and Sidney Marcus @ Adina Dr), ensuring consolidation does not create excessive walking distances for transit-reliant households.</p>
+
+    <h3>3. Demographic Equity Overlay</h3>
+    <p>Each stop was spatially joined to its containing Census tract in Fulton or DeKalb County to attach the tract's zero-car household share. This allows operational bottlenecks to be evaluated against rider vulnerability: for example, <b>N Druid Hills Rd</b> combines the corridor's worst wait penalty (10.7 min) with an 18.6% zero-car household share, whereas <b>Lenox Rd</b> exhibits a similar penalty (10.3 min) in a lower zero-car tract.</p>
+  </section>
+
+  <section>
+    <div class="lab">Appendix C · Agent-Based Model (ABM) Architecture</div>
+    <h2>Why Agent-Based Modeling and how it works</h2>
+    <p>Traditional aggregate ridership models apply a single route-wide elasticity to average travel time, obscuring <i>where</i> along a corridor riders drop out and <i>who</i> is forced to endure delays. An Agent-Based Model was chosen because it captures two critical dynamics: (1) <b>spatial accumulation</b> of friction as riders traverse multiple stops, and (2) <b>behavioral heterogeneity</b> between choice riders and captive riders.</p>
+
+    <div class="two" style="margin-top:16px">
+      <div class="kc">
+        <div class="lab">Network &amp; Agents</div>
+        <ul class="t" style="font-size:14px;margin:8px 0 0">
+          <li><b>Graph Structure:</b> Route 39 is modeled as a <code>NetworkX</code> directed graph where each of the 41 stops is a node connected sequentially along the southbound alignment.</li>
+          <li><b>Agent Initialization:</b> 20 discrete passenger agents spawn at every active stop (820 total agents in the baseline; 720 in the 36-stop consolidated scenario).</li>
+          <li><b>Trip Horizon:</b> Each agent attempts to traverse up to 5 consecutive stops downstream.</li>
+        </ul>
+      </div>
+      <div class="kc">
+        <div class="lab">Decision &amp; Abandonment Rule</div>
+        <ul class="t" style="font-size:14px;margin:8px 0 0">
+          <li><b>Tolerance Threshold:</b> Assigned from the origin stop's zero-car share: <code>Tolerance = 10 + (zero_car_share × 20)</code> minutes.</li>
+          <li><b>Behavioral Meaning:</b> Choice riders (0% zero-car) tolerate up to 10 min of cumulative penalty before abandoning; captive riders in high zero-car tracts tolerate up to ~17 min.</li>
+          <li><b>Abandonment:</b> At each step, agents add the current stop's wait penalty. If cumulative penalty exceeds tolerance, the agent abandons at that stop.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Intervention Scenario &amp; Sensitivity Benchmark</h3>
+    <p>To test the system's sensitivity to stop consolidation, the five stops under 250 m are removed from the directed graph (reducing the corridor from 41 to 36 nodes) and the remaining wait penalties are scaled by a <b>50% reduction factor</b>. Under this scenario, simulated retention rises from <b>22.0% (180 of 820)</b> to <b>47.2% (340 of 720)</b>. Because the 50% penalty reduction is a modeling assumption rather than an empirically observed before/after measurement, this result should be interpreted as a sensitivity benchmark demonstrating how strongly corridor retention responds to headway stabilization.</p>
+  </section>
+
+  <section>
+    <div class="lab">Appendix D · Reproducibility &amp; Limitations</div>
+    <h2>How to replicate &amp; key caveats</h2>
+    <ul class="t">
+      <li><b>Replicating the workflow:</b> Load the Dec 2025 MARTA GTFS files (`stops.txt`, `stop_times.txt`, `trips.txt`) and Route 39 delay logs in Python (`pandas`, `geopandas`, `networkx`); compute stop-level headway mean/variance; apply the TCQSM formula; spatially join ACS Table B08201 tract polygons; and run the 5-step directed-graph traversal.</li>
+      <li><b>Single-direction spine:</b> Analysis is based on one representative weekday direction (41 stops with sufficient telemetry). Expanding to bidirectional peak vs. off-peak periods is recommended for operational implementation.</li>
+      <li><b>Tract-boundary edge cases:</b> Stops positioned directly on tract boundaries or outside matched polygons default to 0% zero-car share (visible at Lenox Rd and Sidney Marcus @ Pine Tree Rd); adding a small spatial buffer (e.g., 50 m) around stops in future iterations will resolve these missing demographic joins.</li>
+      <li><b>Empirical validation:</b> Field dwell-time measurements or microsimulation (e.g., VISSIM/SUMO) should be used to calibrate the exact headway-variance reduction achieved by consolidating the five stops prior to capital deployment.</li>
+    </ul>
+    <div style="margin:24px 0 12px">
+      <button class="tab-btn active" onclick="switchTab('report')">← Return to Interactive Report</button>
+    </div>
+  </section>
+</div>
+</div>
+
 <footer>Rasmitha Reddy Mundla · Urban Analytics Capstone Report · MARTA Route 39 · Data: MARTA GTFS, delay telemetry archive, U.S. Census ACS 2022</footer>
+
 <script>
+// Tab switcher between Main Report and Technical Appendix
+function switchTab(tab){
+  const isApp = tab === 'appendix';
+  document.getElementById('view-report').classList.toggle('hidden', isApp);
+  document.getElementById('view-appendix').classList.toggle('hidden', !isApp);
+  document.getElementById('main-nav-links').style.visibility = isApp ? 'hidden' : 'visible';
+  document.getElementById('tab-report').classList.toggle('active', !isApp);
+  document.getElementById('tab-appendix').classList.toggle('active', isApp);
+  const navTop = document.querySelector('nav').offsetTop;
+  window.scrollTo({top: navTop, behavior: 'smooth'});
+  if(!isApp){
+    setTimeout(()=>{ window.dispatchEvent(new Event('resize')); }, 80);
+  }
+}
+
 const D=[["Oakmont Ave",33.89843,-84.27982,466,2.69,5.7,0],["5280",33.89658,-84.28204,480,2.69,5.7,0],["5200",33.89424,-84.28369,456,2.68,5.7,0],["Mcclave Dr",33.89194,-84.28497,488,2.68,5.7,0],["Chamblee Dunwoody Rd",33.88946,-84.28633,447,2.73,35.1,20],["5000",33.8872,-84.28759,505,2.75,35.1,20],["Chamblee Tucker Rd",33.88465,-84.289,469,2.57,35.1,20],["Beverly Hills Dr",33.88228,-84.29033,794,2.39,35.1,20],["4770",33.87828,-84.29258,349,2.38,35.1,0],["Woodside Way",33.87483,-84.29451,915,2.38,35.1,0],["4416",33.8707,-84.29797,425,2.38,35.1,0],["Bragg St",33.86894,-84.29991,862,2.37,35.1,0],["Plaster Rd",33.86542,-84.30387,686,2.36,0.7,0],["Oak Shadow Dr Ne",33.86262,-84.307,206,2.33,0.7,0],["4061",33.86177,-84.30795,315,2.33,0.7,0],["Dering Cir",33.86049,-84.30939,474,2.33,0.7,0],["Clairmont Rd Ne",33.85853,-84.31154,488,2.39,0.7,20],["Clairmont Ter",33.85654,-84.31379,238,5.76,17.8,60],["3814",33.85557,-84.31487,255,5.76,17.8,20],["Drew Valley Rd",33.85452,-84.31603,523,5.76,17.8,20],["3700",33.85236,-84.31846,214,5.76,17.8,20],["3658",33.85152,-84.31942,273,5.76,17.8,20],["3610",33.85039,-84.32066,263,5.76,17.8,20],["3580",33.8493,-84.32187,339,5.76,17.8,20],["Afton Ln Ne",33.84793,-84.32342,508,5.75,22.4,20],["Knoll Pl Ne",33.84586,-84.32576,329,5.75,22.4,20],["Briarwood Rd",33.84449,-84.32724,523,5.76,22.4,20],["N Cliff Valley Way",33.84234,-84.32963,804,5.77,14.4,20],["3160",33.83907,-84.33333,468,5.77,18.6,20],["3072",33.83742,-84.3357,233,5.77,18.6,20],["Curtis Dr Ne",33.83659,-84.33697,640,5.62,18.6,20],["N Druid Hills Rd",33.834,-84.33996,491,10.65,18.6,40],["2858",33.83203,-84.34225,443,5.32,4.6,20],["W Druid Hills Dr",33.8302,-84.34427,314,5.31,4.6,0],["2750",33.82896,-84.34575,508,5.32,4.6,20],["Rivers Edge Dr Ne",33.82688,-84.34809,737,5.31,4.6,20],["Lenox Rd",33.82585,-84.35243,293,10.34,0.0,60],["Lenox Pointe",33.82526,-84.3543,643,10.3,0.0,20],["Sidney Marcus @ Pine Tree Rd Ne",33.82487,-84.35837,619,10.26,0.0,20],["Sidney Marcus @ Adina Dr",33.82587,-84.36237,242,10.22,21.3,0],["Sidney Marcus @ 740",33.82592,-84.36401,1415,10.17,21.3,20]];
 const cs=getComputedStyle(document.documentElement);
 const css=v=>cs.getPropertyValue(v).trim();
@@ -102,6 +297,57 @@ function L(x){return Object.assign({margin:{l:55,r:20,t:10,b:50},paper_bgcolor:'
 const G='rgba(128,128,128,.25)',cfg={responsive:true,displayModeBar:false};
 const n=D.map(s=>s[0]),la=D.map(s=>s[1]),lo=D.map(s=>s[2]),di=D.map(s=>s[3]),pe=D.map(s=>s[4]),zc=D.map(s=>s[5]),ab=D.map(s=>s[6]);
 const red=di.map(d=>d<250);
+
+// NEW: Interactive OpenStreetMap Corridor & Bottleneck Map
+const redStops = D.filter(s=>s[3]<250);
+const hotNames = ['Clairmont Ter', 'N Druid Hills Rd', 'Lenox Rd'];
+const hotStops = D.filter(s=>hotNames.includes(s[0]));
+
+Plotly.newPlot('cmap',[
+  {
+    type:'scattermapbox', mode:'lines', name:'Route 39 Alignment',
+    lat:la, lon:lo,
+    line:{color:'#12263f',width:4},
+    hoverinfo:'skip'
+  },
+  {
+    type:'scattermapbox', mode:'markers', name:'Stops (Wait Penalty)',
+    lat:la, lon:lo, text:n,
+    customdata:D.map(s=>[s[4],s[3],s[5],s[6]]),
+    hovertemplate:'<b>%{text}</b><br>Wait penalty: %{customdata[0]:.1f} min<br>Dist to next stop: %{customdata[1]} m<br>Zero-car share: %{customdata[2]:.1f}%<br>Riders lost: %{customdata[3]}<extra></extra>',
+    marker:{
+      size:pe.map(p=>8+p*1.2),
+      color:pe, colorscale:'YlOrRd', showscale:true,
+      colorbar:{title:'Wait<br>Penalty<br>(min)',thickness:12,x:1.01},
+      opacity:0.95
+    }
+  },
+  {
+    type:'scattermapbox', mode:'markers', name:'Redundant (< 250 m)',
+    lat:redStops.map(s=>s[1]), lon:redStops.map(s=>s[2]),
+    text:redStops.map(s=>s[0]),
+    customdata:redStops.map(s=>s[3]),
+    hovertemplate:'<b>%{text}</b> (Consolidation Candidate)<br>Only %{customdata} m to next stop<extra></extra>',
+    marker:{size:16,color:'rgba(0,0,0,0)',symbol:'circle',opacity:0.95}
+  },
+  {
+    type:'scattermapbox', mode:'markers+text', name:'Key Bottlenecks',
+    lat:hotStops.map(s=>s[1]), lon:hotStops.map(s=>s[2]),
+    text:hotStops.map(s=>'★ '+s[0]),
+    textposition:'top left',
+    textfont:{size:12,color:'#12263f',family:'system-ui,sans-serif'},
+    customdata:hotStops.map(s=>[s[4],s[6]]),
+    hovertemplate:'<b>Key Bottleneck: %{text}</b><br>Wait penalty: %{customdata[0]:.1f} min<br>Riders lost: %{customdata[1]}<extra></extra>',
+    marker:{size:11,color:'#c8372d'}
+  }
+],{
+  mapbox:{style:'open-street-map',center:{lat:33.861,lon:-84.322},zoom:11.4},
+  margin:{l:0,r:0,t:0,b:0},
+  legend:{orientation:'h',y:0.02,x:0.02,bgcolor:'rgba(255,255,255,0.88)',font:{color:'#1d2330',size:12}},
+  paper_bgcolor:'rgba(0,0,0,0)',
+  font:{color:css('--tx'),family:'system-ui,sans-serif'}
+},{responsive:true,displayModeBar:true,modeBarButtonsToRemove:['select2d','lasso2d']});
+
 Plotly.newPlot('c1',[{type:'scatter',mode:'lines',x:lo,y:la,line:{color:G,width:3},hoverinfo:'skip'},
 {type:'scatter',mode:'markers',x:lo,y:la,text:n,customdata:pe,hovertemplate:'<b>%{text}</b><br>Wait penalty: %{customdata:.1f} min<extra></extra>',marker:{size:pe.map(p=>8+p*1.6),color:pe,colorscale:'YlOrRd',showscale:true,colorbar:{title:'min',thickness:12},line:{color:'#fff',width:1}}}],
 L({showlegend:false,xaxis:{title:'Longitude',gridcolor:G},yaxis:{title:'Latitude',gridcolor:G,scaleanchor:'x',scaleratio:1.2},margin:{l:60,r:10,t:10,b:50}}),cfg);
@@ -133,7 +379,7 @@ if(bus.st==='in'){bus.x+=Math.min(260,(tx-bus.x)*2+30)*dt;if(bus.x>=tx-1){bus.x=
 else if(bus.st==='dwell'){bus.t+=dt;if(bus.t>0.4){const q=P.filter(p=>p.st==='queue').sort((a,b)=>b.x-a.x)[0];if(q&&!q.go&&bus.t>0.4){q.go=1;q.st='board';bus.t=0.1}}
 if(bus.t>2.2&&!P.some(p=>p.st==='board')){bus.st='out'}}
 else if(bus.st==='out'){bus.x+=(120+(bus.x-tx)*1.4)*dt;if(bus.x>W+20){bus.st='away';cy=0}}
-const door=bus.x+bw-35;let qi=0;P.sort((a,b)=>b.x-a.x);
+const door=bus.x+bw-35;P.sort((a,b)=>b.x-a.x);
 P.forEach(p=>{p.w+=dt*9;
 if(p.st==='walk'){const q=P.filter(o=>o.st==='queue').length;const target=qx(q);p.x+=70*dt;if(p.x>=target){p.x=target;p.st='queue'}}
 else if(p.st==='queue'){p.wait+=dt;const idx=P.filter(o=>o.st==='queue').sort((a,b)=>b.x-a.x).indexOf(p);const t=qx(idx);p.x+=(t-p.x)*Math.min(1,dt*5);
@@ -148,10 +394,10 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
 function build(){const keep=sc?D.map(r=>r[3]>=250||r===D[D.length-1]):D.map(()=>true),f=sc?.5:1;ag=[];D.forEach((r,i)=>{if(!keep[i])return;for(let j=0;j<20;j++)ag.push({o:i,i:i,j:j,tol:10+r[5]/100*20,acc:0,st:'T'})});step=0;ag.keep=keep;ag.f=f;draw()}
 function nxt(i){for(let k=i+1;k<D.length;k++)if(ag.keep[k])return k;return -1}
 function run(){if(step>=5)return;ag.forEach(a=>{if(a.st!=='T')return;a.acc+=D[a.i][4]*ag.f;if(a.acc>a.tol){a.st='A';return}const n=nxt(a.i);if(n<0)a.st='C';else a.i=n});step++;draw()}
-function draw(){W=c.clientWidth;H=260;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const m=14,cw=(W-2*m)/D.length,cs=Math.max(2,Math.min(cw/5.2,4.5));
+function draw(){W=c.clientWidth;if(!W)return;H=260;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const m=14,cw=(W-2*m)/D.length,cs=Math.max(2,Math.min(cw/5.2,4.5));
 const cm=getComputedStyle(document.documentElement).getPropertyValue('--bd').trim();
 D.forEach((r,i)=>{const X=m+i*cw;if(!ag.keep[i]){x.fillStyle=cm;x.fillRect(X+cw*.2,20,cw*.6,H-40);return}
-ag.filter(a=>a.o===i).forEach(a=>{const col=a.j%4,row=a.j/4|0;x.fillStyle=a.st==='A'?'#e5483c':a.st==='C'?'#4cc38a':'#4b84c4';x.fillRect(X+col*cs*1.3,H-30-row*cs*1.3-(a.st==='T'&&a.i!==a.o?0:0),cs,cs)})});
+ag.filter(a=>a.o===i).forEach(a=>{const col=a.j%4,row=a.j/4|0;x.fillStyle=a.st==='A'?'#e5483c':a.st==='C'?'#4cc38a':'#4b84c4';x.fillRect(X+col*cs*1.3,H-30-row*cs*1.3,cs,cs)})});
 const A=ag.filter(a=>a.st==='A').length,N=ag.length;document.getElementById('st').textContent='Step '+step+' of 5';
 document.getElementById('sc').textContent=step?`Lost ${A} of ${N} (${(A/N*100).toFixed(1)}%) · Retained ${N-A} (${((N-A)/N*100).toFixed(1)}%)`:''}
 function stop(){clearInterval(tm);tm=null;document.getElementById('bp').textContent='▶ Play'}
