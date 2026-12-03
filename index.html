@@ -14,26 +14,28 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 16px;max-width:780
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:10;overflow-x:auto;white-space:nowrap}
 nav .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
 nav .nav-links{display:flex;align-items:center}
-nav a{display:inline-block;padding:12px 12px;color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--ac)}
+nav a{display:inline-block;padding:12px 10px;color:var(--mu);text-decoration:none;font-size:13.5px}nav a:hover{color:var(--ac)}
 .tab-switch{display:flex;gap:6px;padding:6px 0;flex-shrink:0}
 .tab-btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
 .tab-btn:hover{border-color:var(--ac);color:var(--ac)}
 .tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
 section{padding:48px 0 8px}h2{font-size:28px;margin:0 0 8px}h3{font-size:18px;margin:22px 0 8px}.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
-p.lead{color:var(--mu);max-width:740px}
+p.lead{color:var(--mu);max-width:760px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
-.kc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}.k{font-size:34px;font-weight:700;color:var(--ac);line-height:1.1}.kc small{display:block;color:var(--mu);font:13px/1.4 system-ui;margin-top:6px}
+.kc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}.k{font-size:32px;font-weight:700;color:var(--ac);line-height:1.1}.kc small{display:block;color:var(--mu);font:13px/1.4 system-ui;margin-top:6px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}@media(max-width:760px){.three{grid-template-columns:1fr}}
 .kc h3{margin:6px 0 6px;font-size:16px;color:var(--tx)}
 .kc p.def{margin:0;font:14px/1.55 system-ui;color:var(--mu)}
 .ch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:16px 0}.ch .p{width:100%;height:420px}.ch .pmap{width:100%;height:500px}
-.cap{font:13px/1.5 system-ui;color:var(--mu);margin:4px 8px 6px}
+.ch iframe{width:100%;height:500px;border:0;border-radius:6px;display:block;background:var(--bg)}
+.cap{font:13px/1.5 system-ui;color:var(--mu);margin:6px 8px 4px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.cmp{grid-template-columns:1fr}}
 .bar{height:26px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px;display:flex}.bar i{display:block;height:100%}
 .step{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.step div{border-left:3px solid var(--ac);padding:4px 12px;font:14px/1.45 system-ui;color:var(--mu)}.step b{color:var(--tx);display:block}
 table{border-collapse:collapse;width:100%;font:14px/1.5 system-ui;margin:14px 0;background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
 td,th{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
 th{background:rgba(128,128,128,.08);font-weight:700;color:var(--tx)}
+.hl-row{background:rgba(200,55,45,.08)}
 .box{border:1px dashed var(--bd);border-radius:10px;padding:14px 18px;font:14px/1.55 system-ui;color:var(--mu);margin:16px 0}
 .cta-link{display:inline-block;margin-top:8px;font:600 14px system-ui;color:var(--ac);cursor:pointer;text-decoration:underline;background:none;border:none;padding:0}
 footer{padding:40px 20px;color:var(--mu);font:13px system-ui;text-align:center}
@@ -70,14 +72,14 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
   <div class="w nav-inner">
     <div class="nav-links" id="main-nav-links">
       <a href="#overview">Overview</a>
+      <a href="#system">Network</a>
       <a href="#map">Corridor Map</a>
       <a href="#wait">Wait times</a>
-      <a href="#space">Stop spacing</a>
+      <a href="#space">Spacing &amp; Benchmark</a>
       <a href="#equity">Equity</a>
       <a href="#abm">Simulation</a>
       <a href="#replay">Replay</a>
       <a href="#fix">Intervention</a>
-      <a href="#method">Method</a>
       <a href="#concl">Conclusions</a>
     </div>
     <div class="tab-switch">
@@ -97,11 +99,11 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <div class="kc"><div class="k">22% → 47%</div><small>Simulated retention after consolidating stops and cutting wait variance</small></div></div></section>
 
 <section id="overview"><div class="lab">Overview &amp; study area</div><h2>A corridor with high friction</h2>
-<p class="lead" style="max-width:760px">Route 39 serves as a critical circulatory corridor along Buford Highway connecting mixed-income neighborhoods in DeKalb and Fulton counties to major transit hubs. Historically, this corridor has experienced significant bus bunching and extended wait times, creating high friction for transit-dependent riders.</p>
-<p class="lead" style="max-width:760px">This capstone applies an Agent-Based Model (ABM) framework to simulate individual passenger behaviors, boarding dynamics, and route progression under varying stop-spacing scenarios. By overlaying demographic equity metrics, it tests a redesigned stop configuration that minimizes wait-time friction while keeping access for vulnerable populations.</p>
+<p class="lead">Route 39 serves as a critical circulatory corridor along Buford Highway connecting mixed-income neighborhoods in DeKalb and Fulton counties to major transit hubs. Historically, this corridor has experienced significant bus bunching and extended wait times, creating high friction for transit-dependent riders.</p>
+<p class="lead">This capstone applies an Agent-Based Model (ABM) framework to simulate individual passenger behaviors, boarding dynamics, and route progression under varying stop-spacing scenarios. By overlaying demographic equity metrics, it tests a redesigned stop configuration that minimizes wait-time friction while keeping access for vulnerable populations.</p>
 
 <div class="two"><div class="kc"><div class="lab">Aim</div><p style="margin:6px 0 0">To show quantitatively how physical stop redundancy and operational unreliability compound to push riders off Route 39, and to test whether targeted stop consolidation can reverse it.</p></div>
-<div class="kc"><div class="lab">Objectives</div><ul class="t" style="margin:6px 0 0;font-size:15px"><li>Rebuild real headways and wait penalties from GTFS plus delay telemetry.</li><li>Flag stops under 250 m apart.</li><li>Attach zero-car household share to every stop.</li><li>Simulate rider abandonment, then re-run with consolidation.</li></ul></div></div>
+<div class="kc"><div class="lab">Objectives</div><ul class="t" style="margin:6px 0 0;font-size:15px"><li>Map MARTA's system-wide bus network and transfer hubs to situate Route 39.</li><li>Rebuild real headways and wait penalties from GTFS plus delay telemetry.</li><li>Flag stops under 250 m apart and benchmark against Route 110 (Peachtree Rd).</li><li>Attach zero-car household share and simulate rider abandonment before and after consolidation.</li></ul></div></div>
 
 <div class="lab" style="margin-top:28px">Key Concepts</div>
 <div class="three">
@@ -123,17 +125,69 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 </div>
 </section>
 
+<!-- NEW SECTION: SYSTEM-WIDE NETWORK & TRANSFER HUBS -->
+<section id="system"><div class="lab">00 · System-Wide Network Context</div><h2>Where Route 39 sits in MARTA's bus network</h2>
+<p class="lead">Before isolating Route 39, Phase 1 analyzed MARTA's complete static GTFS bus network (113 bus routes, 8,724 stops, and 7,615 weekday bus trips) to map transfer intensity and identify high-volume intersections. Across the system, 1,260 stops act as transfer nodes (2 or more routes) and 75 operate as major hubs (4 or more routes).</p>
+
+<div class="kp">
+  <div class="kc"><div class="k">113</div><small>Active MARTA bus routes evaluated in Phase 1</small></div>
+  <div class="kc"><div class="k">8,724</div><small>Total bus stops across the MARTA service area</small></div>
+  <div class="kc"><div class="k">1,260</div><small>Transfer nodes serving 2 or more intersecting bus routes</small></div>
+  <div class="kc"><div class="k">75</div><small>Major hubs serving 4 or more intersecting bus routes</small></div>
+</div>
+
+<div class="ch">
+  <iframe src="map_transfer_hubs.html" title="MARTA Bus Network: Major Transfer Hubs and Intersections"></iframe>
+  <div class="cap">Interactive system-wide map of MARTA's 1,260 transfer nodes. Bubble size scales with daily weekday bus visits; color classifies hub tier (Major Hub 4+ routes, Secondary Hub 3 routes, Transfer Node 2 routes). Hover for intersecting route lists.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Top 5 Busiest MARTA Bus Hubs</th><th>Intersecting Routes</th><th>Daily Weekday Visits</th><th>Network Role</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hamilton E Holmes Station (Bus Loop)</td><td>12</td><td>866</td><td>Westside regional rail/bus anchor</td></tr>
+    <tr><td>West End Station</td><td>10</td><td>675</td><td>Southwest corridor transfer hub</td></tr>
+    <tr><td>East Point Station</td><td>8</td><td>604</td><td>South Fulton transit center</td></tr>
+    <tr><td>Kensington Station</td><td>8</td><td>588</td><td>East DeKalb regional hub</td></tr>
+    <tr class="hl-row"><td><b>Lindbergh Center Station (North Loop / Morosgo Dr)</b></td><td><b>5</b></td><td><b>443</b></td><td><b>Primary rail/bus anchor for Route 39</b></td></tr>
+  </tbody>
+</table>
+</section>
+
 <section id="map"><div class="lab">Spatial Context · Route &amp; Bottleneck Map</div><h2>Where Route 39 breaks down</h2>
-<p class="lead">The interactive street map below traces the 41 modeled stops along Buford Highway and Sidney Marcus Blvd (north-east to south-west). Hover over any stop to inspect its wait penalty, spacing, zero-car share, and simulated rider loss. Key bottlenecks (<b>Clairmont Ter</b>, <b>N Druid Hills Rd</b>, and <b>Lenox Rd</b>) and the five consolidation candidates (&lt; 250 m) are highlighted directly on the corridor.</p>
+<p class="lead">The interactive street map below traces the 41 modeled southbound stops along Buford Highway and Sidney Marcus Blvd (north-east to south-west). Hover over any stop to inspect its wait penalty, spacing, zero-car share, and simulated rider loss. Key bottlenecks (<b>Clairmont Ter</b>, <b>N Druid Hills Rd</b>, and <b>Lenox Rd</b>) and the five consolidation candidates (&lt; 250 m) are highlighted directly on the corridor.</p>
 <div class="ch"><div id="cmap" class="pmap"></div><div class="cap">Interactive OpenStreetMap overlay. Circle size and color indicate wait penalty (minutes); hollow rings mark stops &lt; 250 m from the next stop; labels pinpoint the three primary abandonment bottlenecks. Zoom or pan to inspect individual intersections.</div></div></section>
 
 <section id="wait"><div class="lab">01 · Operational wait-time profiling</div><h2>Schedules say 15 minutes. Riders wait 25.</h2>
-<p class="lead">Static GTFS was merged with archived delay telemetry (38,034 records after outlier filtering) to rebuild empirical headways. Following TCQSM logic, expected wait is half the mean headway, inflated by headway variance: <code>actual = scheduled × (1 + Var/Mean²)</code>. The gap is the <b>wait penalty</b>.</p>
-<div class="ch"><div id="c1" class="p"></div><div class="cap">Stops along the corridor, north-east to south-west. Colour and size show the wait penalty in minutes. Hover for details.</div></div></section>
+<p class="lead">Static GTFS was merged with archived delay telemetry (38,034 records after outlier filtering, yielding 2,101 valid sequential headways across 81 spatially matched bidirectional stops). Following TCQSM logic, expected wait is half the mean headway, inflated by headway variance: <code>actual = scheduled × (1 + Var/Mean²)</code>. The gap is the <b>wait penalty</b>.</p>
+<div class="ch">
+  <iframe src="map_route39_full.html" title="Route 39 Full Bidirectional Wait-Time Friction Map"></iframe>
+  <div class="cap">Full bidirectional Route 39 telemetry map (81 spatially matched stops). Bubble size shows actual expected wait time; color intensity (Inferno scale) shows the reliability wait penalty in minutes.</div>
+</div>
+<div class="ch"><div id="c1" class="p"></div><div class="cap">Southbound modeled spine (41 stops), north-east to south-west. Colour and size show the wait penalty in minutes. Hover for details.</div></div></section>
 
-<section id="space"><div class="lab">02 · Spatial friction</div><h2>Redundant stops stack on top of the delay</h2>
-<p class="lead">Distance to the next stop was taken from GTFS <code>shape_dist_traveled</code>. Stops under 250 m apart are flagged redundant: extra boardings throttle commercial speed and feed bus bunching.</p>
-<div class="ch"><div id="c2" class="p"></div><div class="cap">Each dot is a stop. Left of the dashed line (250 m) are consolidation candidates; the five red points are the stops removed in the intervention.</div></div></section>
+<section id="space"><div class="lab">02 · Spatial friction &amp; corridor benchmark</div><h2>Redundant stops stack on top of the delay</h2>
+<p class="lead">Distance to the next stop was taken from GTFS <code>shape_dist_traveled</code>. Stops under 250 m apart are flagged redundant: extra boardings throttle commercial speed and feed bus bunching. To contextualize Route 39's physical geometry, the same stop-spacing audit was run on <b>Route 110 (Peachtree Rd)</b>, a parallel high-profile arterial corridor.</p>
+
+<div class="cmp">
+  <div class="kc">
+    <div class="lab">Study Corridor · Route 39 (Buford Hwy)</div>
+    <p style="margin:6px 0 0;font:15px/1.5 system-ui"><b>41</b> modeled stops · <b>5</b> redundant stops (&lt; 250 m, 12.2% of corridor). Redundant clusters sit directly upstream of major delay hot spots.</p>
+  </div>
+  <div class="kc">
+    <div class="lab">Benchmark Corridor · Route 110 (Peachtree Rd)</div>
+    <p style="margin:6px 0 0;font:15px/1.5 system-ui"><b>49</b> stops · <b>396 m</b> average spacing · <b>9</b> redundant stops (&lt; 250 m, 18.4% of corridor). Confirms that sub-250 m stop clustering is a systemic MARTA arterial pattern.</p>
+  </div>
+</div>
+
+<div class="ch"><div id="c2" class="p"></div><div class="cap">Route 39 stop spacing vs. wait penalty. Left of the dashed line (250 m) are consolidation candidates; the five red points are the stops removed in the intervention.</div></div>
+
+<div class="ch">
+  <iframe src="map_route110.html" title="Route 110 Peachtree Road Bus Stop Spacing Optimization Map"></iframe>
+  <div class="cap">Benchmark spatial audit: Route 110 (Peachtree Rd) stop spacing classification. Red markers indicate redundant stops (&lt; 250 m), orange indicates optimal spacing (250 to 500 m), and green indicates stretched spacing (&gt; 500 m).</div>
+</div>
+</section>
 
 <section id="equity"><div class="lab">03 · Demographic equity overlay</div><h2>Who lives next to the bottleneck?</h2>
 <p class="lead">ACS 2022 5-year estimates (table B08201) for Fulton and DeKalb tracts were spatially joined to each stop to give the share of zero-car households. That share sets how long a rider will tolerate delay in the simulation.</p>
@@ -172,15 +226,15 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <div class="kc"><b style="font-family:system-ui">Consolidated · 36 stops · 720 agents</b><div class="bar"><i style="width:47.2%;background:var(--ok)"></i><i style="width:52.8%;background:var(--ac)"></i></div><small>47.2% retained (340) · 52.8% lost (380)</small></div></div>
 <div class="box"><b>Read with care:</b> the 50% penalty reduction is an assumed effect of consolidation, not a measured one. The result shows how sensitive retention is to reliability; validating the size of the real-world effect is the natural next step.</div></section>
 
-<section id="method"><div class="lab">Methodology</div><h2>Pipeline Summary</h2><p class="lead">The analytical workflow combines static transit schedules, empirical delay telemetry, Census demographics, and a directed-graph Agent-Based Model.</p>
-<div class="step"><div><b>1 · Ingest</b>GTFS (Dec 2025) + Route 39 delay archive</div><div><b>2 · Headways</b>De-duplicate, rebuild empirical headways, TCQSM wait penalty</div><div><b>3 · Spacing</b>Metres between consecutive stops</div><div><b>4 · Equity</b>Census API + TIGER tracts, spatial join</div><div><b>5 · Simulate</b>NetworkX graph, elasticity-based agents</div></div>
+<section id="method"><div class="lab">Methodology</div><h2>Pipeline Summary</h2><p class="lead">The analytical workflow combines system-wide GTFS baselines, empirical delay telemetry, Census demographics, and a directed-graph Agent-Based Model.</p>
+<div class="step"><div><b>1 · System Audit</b>113 bus routes, transfer hubs, Route 110 benchmark</div><div><b>2 · Headways</b>De-duplicate telemetry, TCQSM wait penalty</div><div><b>3 · Spacing</b>Metres between consecutive stops</div><div><b>4 · Equity</b>Census API + TIGER tracts, spatial join</div><div><b>5 · Simulate</b>NetworkX graph, elasticity-based agents</div></div>
 <div class="box"><b>Full Documentation &amp; Reproducibility:</b> For a complete breakdown of data selection rationale, mathematical equations, ABM mechanics, and replication steps, open the dedicated Technical Appendix.<br>
 <button class="cta-link" onclick="switchTab('appendix')">Open Technical Appendix &amp; Data Dictionary →</button></div></section>
 
 <section id="concl"><div class="lab">Conclusions</div><h2>What the model shows</h2><ul class="t">
 <li><b>Unreliability is the larger cost.</b> Riders at the worst stops wait about 25 minutes against a 15-minute schedule, a 10.7-minute penalty at N Druid Hills Rd and about 10.3 at Lenox Rd.</li>
 <li><b>Failure concentrates.</b> In the baseline, 78% of simulated riders abandon, with the heaviest losses at Clairmont Terrace, Lenox Rd and N Druid Hills Rd.</li>
-<li><b>Redundancy is a small, fixable share of the network.</b> Only 5 of 41 stops sit under 250 m from their neighbour.</li>
+<li><b>Redundancy is a systemic, fixable pattern.</b> Only 5 of 41 stops on Route 39 (and 9 of 49 on benchmark Route 110) sit under 250 m from their neighbour.</li>
 <li><b>Retention is highly sensitive to reliability.</b> Consolidating those stops and assuming a 50% lower wait penalty lifts retention from 22.0% to 47.2%. The size of that effect is an assumption to test, not a finding.</li></ul></section>
 
 <section id="next"><div class="lab">Suggestions</div><h2>What can be done</h2><ul class="t">
@@ -188,7 +242,7 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 <li><b>Protect captive riders.</b> Four of the five sit in tracts with roughly 18 to 21% zero-car households, so keep walking distances short and add shelters, lighting and accessible paths at the retained stops.</li>
 <li><b>Attack headway variance at the hot spots:</b> schedule adherence, holding or dispatch control, and transit signal priority around Lenox Rd and N Druid Hills Rd.</li>
 <li><b>Validate before building.</b> Measure the real effect of consolidation on dwell time and headway variance, then run a sensitivity analysis on the 50% factor.</li>
-<li><b>Scale up.</b> Fix the tract-matching gaps, add both directions and peak versus off-peak, and apply the pipeline to other MARTA routes.</li></ul></section>
+<li><b>Scale up.</b> Fix the tract-matching gaps, add both directions and peak versus off-peak, and apply the pipeline to other MARTA corridors such as Route 110.</li></ul></section>
 </div>
 </div>
 
@@ -206,7 +260,7 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
   <section style="padding-top:28px">
     <div class="lab">Appendix A · Data Sources &amp; Selection Rationale</div>
     <h2>What data was used and why</h2>
-    <p class="lead">To move beyond theoretical transit scheduling and evaluate how service unreliability interacts with neighborhood vulnerability, three complementary datasets were integrated. Each was chosen to isolate a distinct dimension of corridor friction.</p>
+    <p class="lead">To move beyond theoretical transit scheduling and evaluate how service unreliability interacts with neighborhood vulnerability, three complementary datasets were integrated across Phase 1 (system-wide screening) and Phase 2 (Route 39 modeling).</p>
     <table>
       <thead>
         <tr>
@@ -218,16 +272,16 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
       </thead>
       <tbody>
         <tr>
-          <td><b>MARTA Static GTFS</b><br><small style="color:var(--mu)">Dec 2025 feed</small></td>
+          <td><b>MARTA Static GTFS</b><br><small style="color:var(--mu)">Dec 2025 feed (113 routes, 8,724 stops)</small></td>
           <td><code>stop_id</code>, <code>stop_name</code>, <code>stop_lat</code>, <code>stop_lon</code>, <code>shape_dist_traveled</code>, <code>arrival_time</code></td>
-          <td>Provides the official baseline schedule, exact stop coordinates, and cumulative route geometry needed to measure inter-stop spacing accurately along the road network rather than straight-line Euclidean distance.</td>
-          <td>Filtered to Route 39; selected one representative weekday trip to establish an ordered 41-stop corridor spine with complete telemetry coverage.</td>
+          <td>Provides the official baseline schedule, system-wide transfer hub counts, scheduled speeds, and cumulative route geometry needed to measure inter-stop spacing along the road network.</td>
+          <td>Filtered to weekday bus service (<code>route_type == 3</code>, <code>service_id == 5</code>); normalized post-midnight timestamps (&gt;24:00:00); isolated Route 39 and benchmark Route 110 spines.</td>
         </tr>
         <tr>
           <td><b>Route 39 Delay Telemetry Archive</b><br><small style="color:var(--mu)">38,034 filtered records</small></td>
           <td>Timestamped bus arrivals, observed headways, stop-level delay logs</td>
           <td>Static schedules assume perfect adherence and hide bus bunching. Empirical telemetry is required to measure actual headway variance, the true driver of passenger wait-time uncertainty.</td>
-          <td>Removed duplicate pings and extreme telemetry outliers (such as stalled GPS feeds or overnight layovers) before computing stop-level mean and variance of headways.</td>
+          <td>Filtered delays between -1,800 s and +7,200 s; deduplicated pings per trip/stop; calculated 2,101 valid sequential headways across 81 spatially matched stops.</td>
         </tr>
         <tr>
           <td><b>U.S. Census ACS 2022 (5-Year) &amp; TIGER/Line Tracts</b><br><small style="color:var(--mu)">Table B08201 (Fulton &amp; DeKalb)</small></td>
@@ -243,16 +297,18 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
     <div class="lab">Appendix B · Analytical Methods &amp; Formulas</div>
     <h2>How the metrics were calculated and why</h2>
 
-    <h3>1. Empirical Wait-Time Penalty (TCQSM Formulation)</h3>
+    <h3>1. Phase 1 System-Wide Screening &amp; Transfer Hub Classification</h3>
+    <p>All 7,615 weekday bus trips across MARTA's 113 bus routes were aggregated by stop to compute daily visit volumes and unique intersecting routes. Stops were classified into <b>Transfer Nodes (2 routes)</b>, <b>Secondary Hubs (3 routes)</b>, and <b>Major Hubs (4+ routes)</b>. Scheduled route headways (<code>weekday_bus_headways.csv</code>) and median scheduled speeds (<code>scheduled_route_speeds.csv</code>) were extracted to establish system baselines prior to corridor selection.</p>
+
+    <h3>2. Empirical Wait-Time Penalty (TCQSM Formulation)</h3>
     <p>When passengers arrive randomly at a high-frequency bus stop, expected wait time under perfectly uniform headways is simply half the scheduled headway. However, when buses bunch (some arriving 3 minutes apart, others 28 minutes apart), more passengers statistically arrive during the long gaps. Following the <i>Transit Capacity and Quality of Service Manual (TCQSM)</i>, actual expected wait time inflates proportionally to the squared coefficient of variation of headways:</p>
     <div class="formula">Expected Actual Wait = Scheduled Wait × (1 + Var(Headway) / Mean(Headway)²)<br>Wait Penalty = Expected Actual Wait − Scheduled Wait</div>
     <p><b>Why this method:</b> Comparing raw average delay masks bunching because early and late buses cancel each other out in a simple mean. The TCQSM variance-inflation formula isolates the real-world reliability cost felt by riders, revealing that a scheduled ~14.7-minute wait at N Druid Hills Rd stretches to ~25.4 minutes in practice (a 10.7-minute penalty).</p>
 
-    <h3>2. Stop Spacing Redundancy (&lt; 250 m Threshold)</h3>
-    <p>Inter-stop distance was calculated by taking the difference in <code>shape_dist_traveled</code> between consecutive stops along the representative Route 39 alignment. Stops located less than <b>250 meters (~820 feet)</b> from the next stop were flagged as redundant consolidation candidates.</p>
-    <p><b>Why this threshold:</b> North American urban bus spacing guidelines typically recommend 300 to 400 m (1,000 to 1,300 ft) for local arterial corridors to balance walk access with operating speed. Setting a conservative 250 m cutoff targets only the most severely clustered stops (5 of 41 stops: Oak Shadow Dr Ne, Clairmont Ter, 3700, 3072, and Sidney Marcus @ Adina Dr), ensuring consolidation does not create excessive walking distances for transit-reliant households.</p>
+    <h3>3. Stop Spacing Redundancy (&lt; 250 m Threshold) &amp; Route 110 Benchmark</h3>
+    <p>Inter-stop distance was calculated by taking the difference in <code>shape_dist_traveled</code> (converted from miles to meters) between consecutive stops. Stops located less than <b>250 meters (~820 feet)</b> from the next stop were flagged as redundant consolidation candidates. Running the same audit on Route 110 (Peachtree Rd) revealed 9 redundant stops out of 49 (396 m average spacing), confirming that sub-250 m clustering is a recurring arterial pattern across MARTA.</p>
 
-    <h3>3. Demographic Equity Overlay</h3>
+    <h3>4. Demographic Equity Overlay</h3>
     <p>Each stop was spatially joined to its containing Census tract in Fulton or DeKalb County to attach the tract's zero-car household share. This allows operational bottlenecks to be evaluated against rider vulnerability: for example, <b>N Druid Hills Rd</b> combines the corridor's worst wait penalty (10.7 min) with an 18.6% zero-car household share, whereas <b>Lenox Rd</b> exhibits a similar penalty (10.3 min) in a lower zero-car tract.</p>
   </section>
 
@@ -288,8 +344,8 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
     <div class="lab">Appendix D · Reproducibility &amp; Limitations</div>
     <h2>How to replicate &amp; key caveats</h2>
     <ul class="t">
-      <li><b>Replicating the workflow:</b> Load the Dec 2025 MARTA GTFS files (<code>stops.txt</code>, <code>stop_times.txt</code>, <code>trips.txt</code>) and Route 39 delay logs in Python (<code>pandas</code>, <code>geopandas</code>, <code>networkx</code>); compute stop-level headway mean/variance; apply the TCQSM formula; spatially join ACS Table B08201 tract polygons; and run the 5-step directed-graph traversal.</li>
-      <li><b>Single-direction spine:</b> Analysis is based on one representative weekday direction (41 stops with sufficient telemetry). Expanding to bidirectional peak vs. off-peak periods is recommended for operational implementation.</li>
+      <li><b>Replicating the workflow:</b> Load the Dec 2025 MARTA GTFS files (<code>stops.txt</code>, <code>stop_times.txt</code>, <code>trips.txt</code>, <code>routes.txt</code>) and Route 39 delay logs in Python (<code>pandas</code>, <code>geopandas</code>, <code>networkx</code>, <code>plotly</code>); compute stop-level headway mean/variance; apply the TCQSM formula; spatially join ACS Table B08201 tract polygons; and run the 5-step directed-graph traversal.</li>
+      <li><b>Single-direction ABM spine:</b> While the telemetry map covers 81 bidirectional stops, the ABM simulation uses one representative weekday southbound spine (41 stops). Expanding to bidirectional peak vs. off-peak periods is recommended for operational implementation.</li>
       <li><b>Tract-boundary edge cases:</b> Stops positioned directly on tract boundaries or outside matched polygons default to 0% zero-car share (visible at Lenox Rd and Sidney Marcus @ Pine Tree Rd); adding a small spatial buffer (for example, 50 m) around stops in future iterations will resolve these missing demographic joins.</li>
       <li><b>Empirical validation:</b> Field dwell-time measurements or microsimulation (such as VISSIM or SUMO) should be used to calibrate the exact headway-variance reduction achieved by consolidating the five stops prior to capital deployment.</li>
     </ul>
@@ -465,9 +521,8 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
     const gapY=2.5;
     const baseY=H-padBot;
 
-    const cm=css('--bd'), tx=css('--tx'), mu=css('--mu'), ac=css('--ac');
+    const cm=css('--bd'), mu=css('--mu'), ac=css('--ac');
 
-    // Baseline axis line
     x.strokeStyle=cm;
     x.lineWidth=1;
     x.beginPath();
@@ -478,7 +533,6 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
     D.forEach((r,i)=>{
       const cx=padL + i*cw + cw/2;
 
-      // Hover highlight column
       if(i===hoverIdx){
         x.fillStyle='rgba(128,128,128,0.12)';
         x.fillRect(padL+i*cw, padTop-6, cw, plotH+12);
@@ -489,7 +543,6 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
         x.fillRect(cx - dotW, padTop+8, dotW*2, plotH-8);
       } else {
         const stopAg = ag.filter(a=>a.o===i);
-        // Sort so abandoned stack at top, completed/riding below for clean visual reading
         const order = {C:0, T:1, A:2};
         stopAg.sort((a,b)=>order[a.st]-order[b.st]);
         stopAg.forEach((a,idx)=>{
@@ -504,7 +557,6 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
         });
       }
 
-      // Draw rotated stop labels for key landmarks & bottlenecks
       const isHot = (i===17 || i===31 || i===36);
       if(keyLabels.has(i)){
         x.save();
@@ -519,7 +571,6 @@ if(rm){for(let i=0;i<5;i++){spawn();P[i].x=qx(i);P[i].st='queue'}bus.x=stopX()-M
       }
     });
 
-    // Update KPI cards
     const A=ag.filter(a=>a.st==='A').length;
     const C=ag.filter(a=>a.st==='C').length;
     const T=ag.filter(a=>a.st==='T').length;
