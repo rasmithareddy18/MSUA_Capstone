@@ -4,33 +4,54 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mu:#5d6676;--ac:#c8372d;--ok:#1f8a5b;--bd:#e3e1da;--hero:#12263f;--blue:#1d4ed8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#ff6b5e;--ok:#4cc38a;--bd:#2a303c;--hero:#0a1424;--blue:#60a5fa;color-scheme:dark}}
-html{scroll-padding-top:calc(54px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,'Times New Roman',serif}
-h1,h2,h3,.k,nav,.lab,.tab-btn,.pill,.sim-stats,.sim-tip{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#ff6b5e;--ok:#4cc38a;--bd:#2a303c;--hero:#0a1424;--blue:#60a5fa;color-scheme:dark}
+:root[data-theme="light"]{--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mu:#5d6676;--ac:#c8372d;--ok:#1f8a5b;--bd:#e3e1da;--hero:#12263f;--blue:#1d4ed8;color-scheme:light}
+html{scroll-padding-top:calc(58px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,'Times New Roman',serif;transition:background .2s,color .2s}
+h1,h2,h3,.k,nav,.lab,.tab-btn,.pill,.sim-stats,.sim-tip,.sub-tabs,.chips,.slider-box{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 header{background:var(--hero);color:#fff;padding:64px 20px 56px}
-.w{max-width:960px;margin:0 auto;padding:0 20px}header .w{padding:0}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}header .w{padding:0}
 header p.e{letter-spacing:.14em;text-transform:uppercase;font:600 12px system-ui;color:#ff9b91;margin:0 0 12px}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 16px;max-width:780px}header p{max-width:700px;color:#cdd6e4;font-size:18px;margin:0}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:10;overflow-x:auto;white-space:nowrap}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:10;overflow-x:auto;white-space:nowrap;backdrop-filter:blur(8px)}
 nav .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
 nav .nav-links{display:flex;align-items:center}
-nav a{display:inline-block;padding:12px 10px;color:var(--mu);text-decoration:none;font-size:13.5px}nav a:hover{color:var(--ac)}
-.tab-switch{display:flex;gap:6px;padding:6px 0;flex-shrink:0}
+nav a{display:inline-block;padding:13px 10px;color:var(--mu);text-decoration:none;font-size:13.5px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover{color:var(--ac)}
+nav a.active-link{color:var(--ac);border-bottom-color:var(--ac);font-weight:600}
+.tab-switch{display:flex;gap:6px;padding:6px 0;flex-shrink:0;align-items:center}
 .tab-btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
 .tab-btn:hover{border-color:var(--ac);color:var(--ac)}
 .tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.theme-btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 10px;border-radius:999px;font-size:13px;cursor:pointer;line-height:1}
+.theme-btn:hover{border-color:var(--ac)}
 section{padding:48px 0 8px}h2{font-size:28px;margin:0 0 8px}h3{font-size:18px;margin:22px 0 8px}.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
-p.lead{color:var(--mu);max-width:760px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
-.kc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}.k{font-size:32px;font-weight:700;color:var(--ac);line-height:1.1}.kc small{display:block;color:var(--mu);font:13px/1.4 system-ui;margin-top:6px}
+p.lead{color:var(--mu);max-width:740px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}
+.kc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}.k{font-size:32px;font-weight:700;color:var(--ac);line-height:1.1}.kc small{display:block;color:var(--mu);font:13px/1.4 system-ui;margin-top:6px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}@media(max-width:760px){.three{grid-template-columns:1fr}}
 .kc h3{margin:6px 0 6px;font-size:16px;color:var(--tx)}
 .kc p.def{margin:0;font:14px/1.55 system-ui;color:var(--mu)}
-.ch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:16px 0}.ch .p{width:100%;height:420px}.ch .pmap{width:100%;height:500px}
-.ch iframe{width:100%;height:500px;border:0;border-radius:6px;display:block;background:var(--bg)}
-.cap{font:13px/1.5 system-ui;color:var(--mu);margin:6px 8px 4px}
+.ch{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:16px 0}.ch .p{width:100%;height:440px}.ch .pmap{width:100%;height:520px}
+.ch iframe{width:100%;height:500px;border:0;border-radius:8px;display:block;background:var(--bg)}
+.cap{font:13px/1.5 system-ui;color:var(--mu);margin:8px 6px 2px}
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 12px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.sub-tab{border:1px solid var(--bd);background:var(--bg);color:var(--mu);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.sub-tab:hover{color:var(--tx);border-color:var(--ac)}
+.sub-tab.on{background:var(--hero);color:#fff;border-color:var(--hero)}
+:root[data-theme="dark"] .sub-tab.on{background:var(--ac);border-color:var(--ac)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 12px;align-items:center}
+.chips span.clab{font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.chip:hover,.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.cmp{grid-template-columns:1fr}}
-.bar{height:26px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px;display:flex}.bar i{display:block;height:100%}
+.bar{height:26px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px;display:flex}.bar i{display:block;height:100%;transition:width .25s ease}
+.slider-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:16px 0}
+.slider-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.slider-head label{font-weight:700;font-size:15px}
+.slider-val{font-size:20px;font-weight:800;color:var(--ac)}
+input[type="range"]{width:100%;accent-color:var(--ac);cursor:pointer;height:8px}
+.slider-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px}
 .step{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.step div{border-left:3px solid var(--ac);padding:4px 12px;font:14px/1.45 system-ui;color:var(--mu)}.step b{color:var(--tx);display:block}
 table{border-collapse:collapse;width:100%;font:14px/1.5 system-ui;margin:14px 0;background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
 td,th{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
@@ -56,9 +77,9 @@ header .hc{padding:0 20px}
 .sim-stat span{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .sim-stat b{font-size:20px;line-height:1.25}
 .sim-tip{position:absolute;pointer-events:none;background:var(--hero);color:#fff;padding:8px 11px;border-radius:8px;font-size:12px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:20;display:none;max-width:230px}
-ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+ul.t{padding-left:20px;max-width:740px}ul.t li{margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}
 .formula{background:rgba(128,128,128,.08);border-left:3px solid var(--ac);padding:10px 14px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:0 8px 8px 0;margin:12px 0;overflow-x:auto}
-.hidden{display:none}
+.hidden{display:none !important}
 .app-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 20px;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-top:28px}
 </style></head><body>
 <header><canvas id="anim" aria-label="Background animation: riders queue at a bus stop; some board the bus, others give up waiting"></canvas><div class="hv"></div>
@@ -75,7 +96,7 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
       <a href="#system">Network</a>
       <a href="#map">Corridor Map</a>
       <a href="#wait">Wait times</a>
-      <a href="#space">Spacing &amp; Benchmark</a>
+      <a href="#space">Spacing</a>
       <a href="#equity">Equity</a>
       <a href="#abm">Simulation</a>
       <a href="#replay">Replay</a>
@@ -85,6 +106,7 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
     <div class="tab-switch">
       <button class="tab-btn active" id="tab-report" onclick="switchTab('report')">Main Report</button>
       <button class="tab-btn" id="tab-appendix" onclick="switchTab('appendix')">Technical Appendix</button>
+      <button class="theme-btn" id="theme-toggle" title="Toggle light or dark mode" onclick="toggleTheme()">◐</button>
     </div>
   </div>
 </nav>
@@ -125,7 +147,6 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 </div>
 </section>
 
-<!-- NEW SECTION: SYSTEM-WIDE NETWORK & TRANSFER HUBS -->
 <section id="system"><div class="lab">00 · System-Wide Network Context</div><h2>Where Route 39 sits in MARTA's bus network</h2>
 <p class="lead">Before isolating Route 39, Phase 1 analyzed MARTA's complete static GTFS bus network (113 bus routes, 8,724 stops, and 7,615 weekday bus trips) to map transfer intensity and identify high-volume intersections. Across the system, 1,260 stops act as transfer nodes (2 or more routes) and 75 operate as major hubs (4 or more routes).</p>
 
@@ -156,16 +177,35 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
 </section>
 
 <section id="map"><div class="lab">Spatial Context · Route &amp; Bottleneck Map</div><h2>Where Route 39 breaks down</h2>
-<p class="lead">The interactive street map below traces the 41 modeled southbound stops along Buford Highway and Sidney Marcus Blvd (north-east to south-west). Hover over any stop to inspect its wait penalty, spacing, zero-car share, and simulated rider loss. Key bottlenecks (<b>Clairmont Ter</b>, <b>N Druid Hills Rd</b>, and <b>Lenox Rd</b>) and the five consolidation candidates (&lt; 250 m) are highlighted directly on the corridor.</p>
-<div class="ch"><div id="cmap" class="pmap"></div><div class="cap">Interactive OpenStreetMap overlay. Circle size and color indicate wait penalty (minutes); hollow rings mark stops &lt; 250 m from the next stop; labels pinpoint the three primary abandonment bottlenecks. Zoom or pan to inspect individual intersections.</div></div></section>
+<p class="lead">The interactive street map below traces the 41 modeled southbound stops along Buford Highway and Sidney Marcus Blvd (north-east to south-west). Use the quick-jump chips to zoom directly into the three primary abandonment bottlenecks, or hover over any stop to inspect its metrics.</p>
+<div class="ch">
+  <div class="chips">
+    <span class="clab">Zoom to:</span>
+    <button class="chip on" onclick="zoomMap(33.861,-84.322,11.4,this)">Full Corridor</button>
+    <button class="chip" onclick="zoomMap(33.85654,-84.31379,14.2,this)">★ Clairmont Ter (60 lost)</button>
+    <button class="chip" onclick="zoomMap(33.834,-84.33996,14.2,this)">★ N Druid Hills Rd (10.7 min)</button>
+    <button class="chip" onclick="zoomMap(33.82585,-84.35243,14.2,this)">★ Lenox Rd (60 lost)</button>
+  </div>
+  <div id="cmap" class="pmap"></div>
+  <div class="cap">Interactive OpenStreetMap overlay. Circle size and color indicate wait penalty (minutes); labels pinpoint the three primary abandonment bottlenecks.</div>
+</div></section>
 
 <section id="wait"><div class="lab">01 · Operational wait-time profiling</div><h2>Schedules say 15 minutes. Riders wait 25.</h2>
 <p class="lead">Static GTFS was merged with archived delay telemetry (38,034 records after outlier filtering, yielding 2,101 valid sequential headways across 81 spatially matched bidirectional stops). Following TCQSM logic, expected wait is half the mean headway, inflated by headway variance: <code>actual = scheduled × (1 + Var/Mean²)</code>. The gap is the <b>wait penalty</b>.</p>
 <div class="ch">
-  <iframe src="map_route39_full.html" title="Route 39 Full Bidirectional Wait-Time Friction Map"></iframe>
-  <div class="cap">Full bidirectional Route 39 telemetry map (81 spatially matched stops). Bubble size shows actual expected wait time; color intensity (Inferno scale) shows the reliability wait penalty in minutes.</div>
-</div>
-<div class="ch"><div id="c1" class="p"></div><div class="cap">Southbound modeled spine (41 stops), north-east to south-west. Colour and size show the wait penalty in minutes. Hover for details.</div></div></section>
+  <div class="sub-tabs">
+    <button class="sub-tab on" onclick="switchPanel('wait','w-map',this)">81-Stop Bidirectional Map</button>
+    <button class="sub-tab" onclick="switchPanel('wait','w-chart',this)">41-Stop Southbound Profile</button>
+  </div>
+  <div id="w-map">
+    <iframe src="map_route39_full.html" title="Route 39 Full Bidirectional Wait-Time Friction Map"></iframe>
+    <div class="cap">Full bidirectional Route 39 telemetry map (81 spatially matched stops). Bubble size shows actual expected wait time; color intensity (Inferno scale) shows the reliability wait penalty in minutes.</div>
+  </div>
+  <div id="w-chart" class="hidden">
+    <div id="c1" class="p"></div>
+    <div class="cap">Southbound modeled spine (41 stops), north-east to south-west. Colour and size show the wait penalty in minutes. Hover for details.</div>
+  </div>
+</div></section>
 
 <section id="space"><div class="lab">02 · Spatial friction &amp; corridor benchmark</div><h2>Redundant stops stack on top of the delay</h2>
 <p class="lead">Distance to the next stop was taken from GTFS <code>shape_dist_traveled</code>. Stops under 250 m apart are flagged redundant: extra boardings throttle commercial speed and feed bus bunching. To contextualize Route 39's physical geometry, the same stop-spacing audit was run on <b>Route 110 (Peachtree Rd)</b>, a parallel high-profile arterial corridor.</p>
@@ -181,11 +221,19 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
   </div>
 </div>
 
-<div class="ch"><div id="c2" class="p"></div><div class="cap">Route 39 stop spacing vs. wait penalty. Left of the dashed line (250 m) are consolidation candidates; the five red points are the stops removed in the intervention.</div></div>
-
 <div class="ch">
-  <iframe src="map_route110.html" title="Route 110 Peachtree Road Bus Stop Spacing Optimization Map"></iframe>
-  <div class="cap">Benchmark spatial audit: Route 110 (Peachtree Rd) stop spacing classification. Red markers indicate redundant stops (&lt; 250 m), orange indicates optimal spacing (250 to 500 m), and green indicates stretched spacing (&gt; 500 m).</div>
+  <div class="sub-tabs">
+    <button class="sub-tab on" onclick="switchPanel('space','s-chart',this)">Route 39 Redundancy Scatter</button>
+    <button class="sub-tab" onclick="switchPanel('space','s-map',this)">Route 110 Peachtree Rd Benchmark Map</button>
+  </div>
+  <div id="s-chart">
+    <div id="c2" class="p"></div>
+    <div class="cap">Route 39 stop spacing vs. wait penalty. Left of the dashed line (250 m) are consolidation candidates; the five red points are the stops removed in the intervention.</div>
+  </div>
+  <div id="s-map" class="hidden">
+    <iframe src="map_route110.html" title="Route 110 Peachtree Road Bus Stop Spacing Optimization Map"></iframe>
+    <div class="cap">Benchmark spatial audit: Route 110 (Peachtree Rd) stop spacing classification. Red markers indicate redundant stops (&lt; 250 m), orange indicates optimal spacing (250 to 500 m), and green indicates stretched spacing (&gt; 500 m).</div>
+  </div>
 </div>
 </section>
 
@@ -219,12 +267,31 @@ ul.t{padding-left:20px;max-width:760px}ul.t li{margin:6px 0}.two{display:grid;gr
   <div class="cap"><span style="color:#4b84c4">■</span> still riding · <span style="color:#4cc38a">■</span> completed trip · <span style="color:#e5483c">■</span> abandoned · <span style="color:var(--mu)">■</span> grey columns are stops removed by consolidation. Hover over any column to inspect that stop.</div>
 </div></section>
 
-<section id="fix"><div class="lab">05 · Intervention scenario</div><h2>Consolidate stops, steady the headways</h2>
-<p class="lead">Removing the five stops under 250 m (41 → 36) and assuming a 50% cut in wait penalty roughly doubles simulated retention.</p>
+<section id="fix"><div class="lab">05 · Intervention &amp; Sensitivity Explorer</div><h2>Consolidate stops, test the reliability payoff</h2>
+<p class="lead">Removing the five stops under 250 m (41 → 36) is paired with a modeled reduction in wait penalty. Drag the slider below to test how sensitive rider retention is to different levels of headway stabilization (from 0% to 80% wait-penalty reduction).</p>
+
+<div class="slider-box">
+  <div class="slider-head">
+    <label for="sens-slider">Assumed Wait-Penalty Reduction from Consolidation &amp; Signal Priority</label>
+    <span class="slider-val" id="sens-val">50% reduction</span>
+  </div>
+  <input type="range" id="sens-slider" min="0" max="80" step="5" value="50" oninput="updateSensitivity(this.value)">
+  <div class="slider-ticks"><span>0% (consolidation only)</span><span>25%</span><span>50% (report benchmark)</span><span>80% (high reliability)</span></div>
+</div>
+
 <div class="cmp">
-<div class="kc"><b style="font-family:system-ui">Baseline · 41 stops · 820 agents</b><div class="bar"><i style="width:22%;background:var(--ok)"></i><i style="width:78%;background:var(--ac)"></i></div><small>22.0% retained (180) · 78.0% lost (640)</small></div>
-<div class="kc"><b style="font-family:system-ui">Consolidated · 36 stops · 720 agents</b><div class="bar"><i style="width:47.2%;background:var(--ok)"></i><i style="width:52.8%;background:var(--ac)"></i></div><small>47.2% retained (340) · 52.8% lost (380)</small></div></div>
-<div class="box"><b>Read with care:</b> the 50% penalty reduction is an assumed effect of consolidation, not a measured one. The result shows how sensitive retention is to reliability; validating the size of the real-world effect is the natural next step.</div></section>
+  <div class="kc">
+    <b style="font-family:system-ui">Baseline · 41 stops · 820 agents</b>
+    <div class="bar"><i style="width:22%;background:var(--ok)"></i><i style="width:78%;background:var(--ac)"></i></div>
+    <small>22.0% retained (180) · 78.0% lost (640)</small>
+  </div>
+  <div class="kc">
+    <b style="font-family:system-ui">Consolidated · 36 stops · 720 agents</b>
+    <div class="bar"><i id="sens-ok" style="width:47.2%;background:var(--ok)"></i><i id="sens-bad" style="width:52.8%;background:var(--ac)"></i></div>
+    <small id="sens-summary">47.2% retained (340) · 52.8% lost (380) · +25.2 pts vs. baseline</small>
+  </div>
+</div>
+<div class="box"><b>Read with care:</b> the 50% penalty reduction is a modeling benchmark, not a measured field outcome. Use the slider above to see how retention shifts under more conservative (20 to 35%) or aggressive (65 to 80%) reliability gains.</div></section>
 
 <section id="method"><div class="lab">Methodology</div><h2>Pipeline Summary</h2><p class="lead">The analytical workflow combines system-wide GTFS baselines, empirical delay telemetry, Census demographics, and a directed-graph Agent-Based Model.</p>
 <div class="step"><div><b>1 · System Audit</b>113 bus routes, transfer hubs, Route 110 benchmark</div><div><b>2 · Headways</b>De-duplicate telemetry, TCQSM wait penalty</div><div><b>3 · Spacing</b>Metres between consecutive stops</div><div><b>4 · Equity</b>Census API + TIGER tracts, spatial join</div><div><b>5 · Simulate</b>NetworkX graph, elasticity-based agents</div></div>
@@ -374,9 +441,46 @@ function switchTab(tab){
   }
 }
 
+// Sub-panel tab switcher (Wait times & Spacing sections)
+function switchPanel(group, targetId, btn){
+  const parent = btn.closest('.ch');
+  parent.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const ids = group === 'wait' ? ['w-map','w-chart'] : ['s-chart','s-map'];
+  ids.forEach(id=>document.getElementById(id).classList.toggle('hidden', id !== targetId));
+  setTimeout(()=>{ window.dispatchEvent(new Event('resize')); }, 60);
+}
+
+// Manual Light / Dark theme toggle
+function toggleTheme(){
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme:dark)').matches);
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  const tx = getComputedStyle(root).getPropertyValue('--tx').trim();
+  ['c1','c2','c3','c4','cmap'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && el.data) Plotly.relayout(id, {'font.color': tx});
+  });
+  window.dispatchEvent(new Event('resize'));
+}
+
+// Scroll-spy for active navigation highlight
+(function(){
+  const links = Array.from(document.querySelectorAll('#main-nav-links a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(a => a.classList.toggle('active-link', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin: '-25% 0px -65% 0px'});
+  sections.forEach(s => obs.observe(s));
+})();
+
 const D=[["Oakmont Ave",33.89843,-84.27982,466,2.69,5.7,0],["5280",33.89658,-84.28204,480,2.69,5.7,0],["5200",33.89424,-84.28369,456,2.68,5.7,0],["Mcclave Dr",33.89194,-84.28497,488,2.68,5.7,0],["Chamblee Dunwoody Rd",33.88946,-84.28633,447,2.73,35.1,20],["5000",33.8872,-84.28759,505,2.75,35.1,20],["Chamblee Tucker Rd",33.88465,-84.289,469,2.57,35.1,20],["Beverly Hills Dr",33.88228,-84.29033,794,2.39,35.1,20],["4770",33.87828,-84.29258,349,2.38,35.1,0],["Woodside Way",33.87483,-84.29451,915,2.38,35.1,0],["4416",33.8707,-84.29797,425,2.38,35.1,0],["Bragg St",33.86894,-84.29991,862,2.37,35.1,0],["Plaster Rd",33.86542,-84.30387,686,2.36,0.7,0],["Oak Shadow Dr Ne",33.86262,-84.307,206,2.33,0.7,0],["4061",33.86177,-84.30795,315,2.33,0.7,0],["Dering Cir",33.86049,-84.30939,474,2.33,0.7,0],["Clairmont Rd Ne",33.85853,-84.31154,488,2.39,0.7,20],["Clairmont Ter",33.85654,-84.31379,238,5.76,17.8,60],["3814",33.85557,-84.31487,255,5.76,17.8,20],["Drew Valley Rd",33.85452,-84.31603,523,5.76,17.8,20],["3700",33.85236,-84.31846,214,5.76,17.8,20],["3658",33.85152,-84.31942,273,5.76,17.8,20],["3610",33.85039,-84.32066,263,5.76,17.8,20],["3580",33.8493,-84.32187,339,5.76,17.8,20],["Afton Ln Ne",33.84793,-84.32342,508,5.75,22.4,20],["Knoll Pl Ne",33.84586,-84.32576,329,5.75,22.4,20],["Briarwood Rd",33.84449,-84.32724,523,5.76,22.4,20],["N Cliff Valley Way",33.84234,-84.32963,804,5.77,14.4,20],["3160",33.83907,-84.33333,468,5.77,18.6,20],["3072",33.83742,-84.3357,233,5.77,18.6,20],["Curtis Dr Ne",33.83659,-84.33697,640,5.62,18.6,20],["N Druid Hills Rd",33.834,-84.33996,491,10.65,18.6,40],["2858",33.83203,-84.34225,443,5.32,4.6,20],["W Druid Hills Dr",33.8302,-84.34427,314,5.31,4.6,0],["2750",33.82896,-84.34575,508,5.32,4.6,20],["Rivers Edge Dr Ne",33.82688,-84.34809,737,5.31,4.6,20],["Lenox Rd",33.82585,-84.35243,293,10.34,0.0,60],["Lenox Pointe",33.82526,-84.3543,643,10.3,0.0,20],["Sidney Marcus @ Pine Tree Rd Ne",33.82487,-84.35837,619,10.26,0.0,20],["Sidney Marcus @ Adina Dr",33.82587,-84.36237,242,10.22,21.3,0],["Sidney Marcus @ 740",33.82592,-84.36401,1415,10.17,21.3,20]];
-const cs=getComputedStyle(document.documentElement);
-const css=v=>cs.getPropertyValue(v).trim();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function L(x){return Object.assign({margin:{l:55,r:20,t:10,b:50},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:css('--tx'),family:'system-ui,sans-serif'},hoverlabel:{font:{family:'system-ui,sans-serif'}}},x)}
 const G='rgba(128,128,128,.25)',cfg={responsive:true,displayModeBar:false};
 const n=D.map(s=>s[0]),la=D.map(s=>s[1]),lo=D.map(s=>s[2]),di=D.map(s=>s[3]),pe=D.map(s=>s[4]),zc=D.map(s=>s[5]),ab=D.map(s=>s[6]);
@@ -407,14 +511,6 @@ Plotly.newPlot('cmap',[
     }
   },
   {
-    type:'scattermapbox', mode:'markers', name:'Redundant (< 250 m)',
-    lat:redStops.map(s=>s[1]), lon:redStops.map(s=>s[2]),
-    text:redStops.map(s=>s[0]),
-    customdata:redStops.map(s=>s[3]),
-    hovertemplate:'<b>%{text}</b> (Consolidation Candidate)<br>Only %{customdata} m to next stop<extra></extra>',
-    marker:{size:16,color:'rgba(0,0,0,0)',symbol:'circle',opacity:0.95}
-  },
-  {
     type:'scattermapbox', mode:'markers+text', name:'Key Bottlenecks',
     lat:hotStops.map(s=>s[1]), lon:hotStops.map(s=>s[2]),
     text:hotStops.map(s=>'★ '+s[0]),
@@ -432,6 +528,12 @@ Plotly.newPlot('cmap',[
   font:{color:css('--tx'),family:'system-ui,sans-serif'}
 },{responsive:true,displayModeBar:true,modeBarButtonsToRemove:['select2d','lasso2d']});
 
+function zoomMap(lat, lon, zoom, btn){
+  document.querySelectorAll('.chips .chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  Plotly.relayout('cmap', {'mapbox.center': {lat: lat, lon: lon}, 'mapbox.zoom': zoom});
+}
+
 Plotly.newPlot('c1',[{type:'scatter',mode:'lines',x:lo,y:la,line:{color:G,width:3},hoverinfo:'skip'},
 {type:'scatter',mode:'markers',x:lo,y:la,text:n,customdata:pe,hovertemplate:'<b>%{text}</b><br>Wait penalty: %{customdata:.1f} min<extra></extra>',marker:{size:pe.map(p=>8+p*1.6),color:pe,colorscale:'YlOrRd',showscale:true,colorbar:{title:'min',thickness:12},line:{color:'#fff',width:1}}}],
 L({showlegend:false,xaxis:{title:'Longitude',gridcolor:G},yaxis:{title:'Latitude',gridcolor:G,scaleanchor:'x',scaleratio:1.2},margin:{l:60,r:10,t:10,b:50}}),cfg);
@@ -441,6 +543,37 @@ Plotly.newPlot('c3',[{type:'scatter',mode:'markers',x:zc,y:pe,text:n,hovertempla
 L({showlegend:false,xaxis:{title:'Zero-car households (%)',gridcolor:G},yaxis:{title:'Wait penalty (min)',gridcolor:G}}),cfg);
 Plotly.newPlot('c4',[{type:'bar',x:n,y:ab,marker:{color:ab.map(a=>a>=40?css('--ac'):'#e9a58f')},hovertemplate:'<b>%{x}</b><br>%{y} riders lost<extra></extra>'}],
 L({showlegend:false,xaxis:{tickangle:-60,automargin:true,tickfont:{size:9}},yaxis:{title:'Riders lost',gridcolor:G},margin:{l:55,r:10,t:10,b:150}}),cfg);
+
+// Interactive Sensitivity Slider (runs real 5-step ABM on 36-stop network)
+function updateSensitivity(pct){
+  const f = 1 - (Number(pct)/100);
+  const keep = D.map((r,idx) => r[3] >= 250 || idx === D.length - 1);
+  const nxt = i => { for(let k=i+1;k<D.length;k++) if(keep[k]) return k; return -1; };
+  let total = 0, lost = 0;
+  D.forEach((r,i)=>{
+    if(!keep[i]) return;
+    const tol = 10 + (r[5]/100)*20;
+    let pos = i, acc = 0, aban = false;
+    for(let s=0; s<5; s++){
+      acc += D[pos][4] * f;
+      if(acc > tol){ aban = true; break; }
+      const nStop = nxt(pos);
+      if(nStop < 0) break;
+      pos = nStop;
+    }
+    total += 20;
+    if(aban) lost += 20;
+  });
+  const ret = total - lost;
+  const retPct = (ret/total*100).toFixed(1);
+  const lostPct = (lost/total*100).toFixed(1);
+  const delta = (ret/total*100 - 22.0).toFixed(1);
+  document.getElementById('sens-val').textContent = pct + '% reduction';
+  document.getElementById('sens-ok').style.width = retPct + '%';
+  document.getElementById('sens-bad').style.width = lostPct + '%';
+  document.getElementById('sens-summary').textContent = `${retPct}% retained (${ret}) · ${lostPct}% lost (${lost}) · ${delta >= 0 ? '+' : ''}${delta} pts vs. baseline`;
+}
+updateSensitivity(50);
 
 // Hero Bus Stop Animation
 (function(){const c=document.getElementById('anim'),x=c.getContext('2d'),nb=document.getElementById('nb'),na=document.getElementById('na');
